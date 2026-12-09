@@ -1,4 +1,8 @@
-/* 0. Design Tokens: name each color and size once, then reuse it with var() */
+
+/* ==========================================================================
+   0. DESIGN TOKENS
+   ========================================================================== */
+
 :root {
     --color-primary: #1e3a8a;
     --color-primary-hover: #1e40af;
@@ -14,81 +18,131 @@
     --radius: 8px;
 }
 
-/* ========================================================================
-   CCCS 101: Introduction to Computing
-   Lesson      : Web Development Fundamentals: Tools, HTML5 Semantics, and CSS Layouts
-   Section     : 11. Hands-on Laboratory Exercise 4: Constructing a Multi-Page Semantic Website
-   File        : css/lab4-base.css
-   Description : A copy of the Laboratory Exercise 4 stylesheet. eportfolio-
-                 additions.css loads after it and adds the e-portfolio rules.
-   ======================================================================== */
-
 /* ==========================================================================
-   CCCS 101: CORE DESIGN SYSTEM & STYLESHEET
-   Author: Tiffany Lyn O. Pandes, MSc.
+   1. UNIVERSAL RESET
    ========================================================================== */
 
-/* 1. Universal Box-Sizing & Margin Reset */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
 
-/* 2. Global Document Typography & Colors */
+/* ==========================================================================
+   2. GLOBAL DOCUMENT STYLES
+   ========================================================================== */
+
 body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, "Helvetica Neue", Arial, sans-serif;
     font-size: 1rem;
     line-height: 1.6;
-    color: #1e293b;
-    background-color: #f8fafc;
+    color: var(--color-text);
+    background-color: var(--color-page);
     min-height: 100vh;
     display: flex;
     flex-direction: column;
 }
 
-/* 3. Header & Navigation (Flexbox) */
+/* ==========================================================================
+   3. GLOBAL HEADER AND CENTERED BOX NAVIGATION
+   ========================================================================== */
+
 .site-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1.25rem 2rem;
-    background-color: #ffffff;
-    border-bottom: 1px solid #e2e8f0;
+    width: 100%;
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    padding: 1rem 2rem;
 }
 
-.logo a {
+.site-header .header-content {
+    width: 100%;
+    max-width: 1400px;
+    min-height: 54px;
+    margin: 0 auto;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* Portfolio logo: far left */
+
+.site-header .logo {
+    justify-self: start;
+    color: var(--color-primary);
     font-size: 1.25rem;
     font-weight: 700;
-    color: #1e3a8a;
     text-decoration: none;
+    white-space: nowrap;
 }
 
-.nav-links {
+/* Navigation: centered */
+
+.site-nav {
+    grid-column: 2;
+    justify-self: center;
+}
+
+.site-nav ul {
     display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
     list-style: none;
-    gap: 1.5rem;
 }
 
-.nav-links a {
-    color: #475569;
+/* Individual menu boxes */
+
+.site-nav a {
+    display: inline-block;
+    padding: 0.55rem 0.9rem;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    color: var(--color-muted);
+    background-color: transparent;
     text-decoration: none;
-    font-weight: 500;
-    transition: color 0.2s ease;
+    font-size: 0.9rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background-color 0.2s ease,
+                color 0.2s ease,
+                border-color 0.2s ease;
 }
 
-.nav-links a:hover,
-.nav-links a:focus {
-    color: #1e3a8a;
+/* Hover effect */
+
+.site-nav a:hover {
+    color: var(--color-primary);
+    background-color: var(--color-tint);
+    border-color: #bfdbfe;
 }
 
-.nav-links a.active {
-    color: #1e3a8a;
-    border-bottom: 2px solid #1e3a8a;
-    padding-bottom: 0.25rem;
+/* Active menu box */
+
+.site-nav a[aria-current="page"] {
+    color: var(--color-primary);
+    background-color: var(--color-tint);
+    border-color: #bfdbfe;
+    font-weight: 700;
 }
 
-/* 4. Main Container & Layout */
+/* Keyboard focus */
+
+.site-nav a:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+}
+
+/* ==========================================================================
+   4. MAIN CONTAINER AND LAYOUT
+   ========================================================================== */
+
 .container {
     flex: 1;
     max-width: 1100px;
@@ -104,18 +158,21 @@ body {
 
 .hero-section h1 {
     font-size: 2.25rem;
-    color: #0f172a;
+    color: var(--color-dark);
     margin-bottom: 0.75rem;
 }
 
 .subtitle {
     font-size: 1.125rem;
-    color: #64748b;
+    color: var(--color-subtle);
     margin-bottom: 1rem;
     font-weight: 500;
 }
 
-/* 5. Flexbox Grid Cards */
+/* ==========================================================================
+   5. FLEXBOX GRID CARDS
+   ========================================================================== */
+
 .cards-grid {
     display: flex;
     flex-wrap: wrap;
@@ -125,9 +182,10 @@ body {
 
 .card {
     flex: 1 1 calc(33.333% - 1.5rem);
-    background-color: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 8px;
+    min-width: 0;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
     padding: 1.75rem;
     display: flex;
     flex-direction: column;
@@ -142,19 +200,19 @@ body {
 
 .card h3 {
     font-size: 1.25rem;
-    color: #1e3a8a;
+    color: var(--color-primary);
     margin-bottom: 0.75rem;
 }
 
 .card p {
-    color: #475569;
+    color: var(--color-muted);
     margin-bottom: 1.5rem;
     font-size: 0.95rem;
 }
 
 .btn {
     display: inline-block;
-    color: #1e3a8a;
+    color: var(--color-primary);
     text-decoration: none;
     font-weight: 600;
     font-size: 0.9rem;
@@ -164,7 +222,10 @@ body {
     text-decoration: underline;
 }
 
-/* 6. Section Headings and Project Page Sections (targets of the #anchor links on the home page) */
+/* ==========================================================================
+   6. SECTION HEADINGS AND PROJECT SECTIONS
+   ========================================================================== */
+
 .project-group {
     margin-bottom: 2.5rem;
 }
@@ -172,20 +233,20 @@ body {
 .section-title,
 .project-group > h2 {
     font-size: 1.5rem;
-    color: #0f172a;
+    color: var(--color-dark);
     margin-bottom: 1rem;
 }
 
-/* Project cards have no bottom link, so keep their content at the top.
-   (.card uses space-between to pin the home page "Explore" links to the bottom,
-   which would push short text to the bottom of a stretched project card.) */
 .project-group .card {
     justify-content: flex-start;
 }
 
-/* 7. Semantic Footer */
+/* ==========================================================================
+   7. SEMANTIC FOOTER
+   ========================================================================== */
+
 .site-footer {
-    background-color: #0f172a;
+    background-color: var(--color-dark);
     color: #94a3b8;
     text-align: center;
     padding: 2rem 1.5rem;
@@ -197,57 +258,10 @@ body {
     margin-top: 0.5rem;
 }
 
-/* 8. Mobile Viewport Media Query */
-@media (max-width: 768px) {
-    .site-header {
-        flex-direction: column;
-        gap: 1rem;
-    }
+/* ==========================================================================
+   8. SKIP LINK
+   ========================================================================== */
 
-    .nav-links {
-        flex-wrap: wrap;            /* links drop to a new row if you add more pages later */
-        justify-content: center;
-        gap: 1rem;
-    }
-
-    .card {
-        flex: 1 1 100%;
-    }
-}
-/* ========================================================================
-   CCCS 101: Introduction to Computing
-   Lesson      : Web E-Portfolio Development, Quality Assurance, and Project Defense
-   Section     : 6. Design Polish: CSS Custom Properties and Visual Consistency
-                 7. Accessibility Audit: Testing Against WCAG 2.2
-                 3. Curating Artifacts: Selection, Preparation, and the Artifact Card
-                 5. Domain Exploration Pages: Applied Fields, Emerging Technology, and Local Needs
-                 4. Writing Reflective Narratives
-                 6. Design Polish: CSS Custom Properties and Visual Consistency
-   File        : css/eportfolio-additions.css
-   Description : Every CSS block from the e-portfolio lesson, in section
-                 order (0, then 13 to 19). Load it after lab4-base.css. In
-                 your own site these rules go at the end of css/style.css.
-   ======================================================================== */
-
-
-
-/* Token example from the lesson: the logo color now comes from var(--color-primary) */
-.logo a {
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: var(--color-primary);
-    text-decoration: none;
-}
-
-/* Demo helper (not a lesson block): responsive images, as in section 9 of a finished
-   Lab 4 stylesheet. Without it the flowchart image would overflow its card. */
-img {
-    max-width: 100%;
-    height: auto;
-    display: block;
-}
-
-/* 13. Skip Link: hidden above the page until a keyboard user presses Tab */
 .skip-link {
     position: absolute;
     top: -4rem;
@@ -264,7 +278,10 @@ img {
     top: 1rem;
 }
 
-/* 14. Visible Keyboard Focus on every link, button, and scrollable table */
+/* ==========================================================================
+   9. ACCESSIBLE KEYBOARD FOCUS
+   ========================================================================== */
+
 a:focus-visible,
 button:focus-visible,
 .table-wrap:focus-visible {
@@ -272,7 +289,10 @@ button:focus-visible,
     outline-offset: 2px;
 }
 
-/* 15. Artifact Cards: label line, figure, and caption */
+/* ==========================================================================
+   10. ARTIFACT CARDS, FIGURES, AND CAPTIONS
+   ========================================================================== */
+
 .artifact-meta,
 .card .artifact-meta {
     margin-bottom: 0.75rem;
@@ -285,6 +305,12 @@ figure {
     margin-bottom: 1rem;
 }
 
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
 .card figure img {
     margin-bottom: 0;
 }
@@ -295,12 +321,9 @@ figcaption {
     color: var(--color-muted);
 }
 
-/* 16. Pseudocode and Code Blocks */
-/* A flex item never shrinks below its content by default (min-width: auto).
-   Without this rule, a long line inside <pre> stretches the card past the phone screen. */
-.card {
-    min-width: 0;
-}
+/* ==========================================================================
+   11. PSEUDOCODE AND CODE BLOCKS
+   ========================================================================== */
 
 pre {
     margin-bottom: 1rem;
@@ -317,8 +340,10 @@ code {
     font-family: Consolas, "Courier New", monospace;
 }
 
-/* 17. Accessible Data Table */
-/* The wrapper scrolls sideways on narrow screens, so the page itself never does */
+/* ==========================================================================
+   12. ACCESSIBLE DATA TABLE
+   ========================================================================== */
+
 .table-wrap {
     overflow-x: auto;
     margin: 1rem 0 1.5rem;
@@ -350,7 +375,10 @@ thead th {
     color: var(--color-primary);
 }
 
-/* 18. Reflection Blocks and Side Lists */
+/* ==========================================================================
+   13. REFLECTION BLOCKS AND SIDE LISTS
+   ========================================================================== */
+
 .reflection {
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
@@ -369,14 +397,232 @@ thead th {
     margin-top: 0.75rem;
 }
 
-/* 19. Respect the "reduce motion" setting of the operating system */
+/* ==========================================================================
+   14. CONTACT PAGE: CONTACT FORM CARD
+   ========================================================================== */
+
+.contact-section {
+    max-width: 850px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.contact-card {
+    display: block;
+    width: 100%;
+    padding: 2rem;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+.contact-heading {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.contact-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 55px;
+    width: 55px;
+    height: 55px;
+    background-color: var(--color-tint);
+    color: var(--color-primary);
+    border-radius: 12px;
+    font-size: 1.8rem;
+}
+
+.contact-heading h3 {
+    color: var(--color-primary);
+    font-size: 1.3rem;
+    margin-bottom: 0.25rem;
+}
+
+.contact-subtitle {
+    color: var(--color-muted);
+    font-size: 0.9rem;
+    margin-bottom: 0;
+}
+
+.contact-divider {
+    width: 100%;
+    height: 1px;
+    background-color: var(--color-border);
+    margin: 1.25rem 0;
+}
+
+.contact-intro {
+    color: var(--color-muted);
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.contact-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.contact-form label {
+    color: var(--color-dark);
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    font: inherit;
+    font-size: 0.95rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.contact-form textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+    color: var(--color-subtle);
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+    border-color: var(--color-primary);
+}
+
+.contact-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    align-self: flex-start;
+    padding: 0.85rem 1.5rem;
+    border: none;
+    border-radius: var(--radius);
+    background-color: var(--color-primary);
+    color: #ffffff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.contact-submit:hover {
+    background-color: var(--color-primary-hover);
+    transform: translateY(-2px);
+}
+
+.contact-note {
+    margin-top: 1.5rem;
+    padding: 0.85rem 1rem;
+    background-color: var(--color-tint);
+    border-radius: var(--radius);
+    color: var(--color-muted);
+    font-size: 0.85rem;
+}
+
+/* ==========================================================================
+   15. RESPONSIVE LAYOUT
+   ========================================================================== */
+
+@media (max-width: 1000px) {
+    .site-header {
+        padding: 1rem;
+    }
+
+    .site-header .header-content {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        gap: 0.75rem;
+    }
+
+    .site-header .logo {
+        justify-self: center;
+    }
+
+    .site-nav {
+        grid-column: 1;
+        justify-self: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .site-nav ul {
+        justify-content: center;
+        gap: 0.5rem;
+    }
+
+    .site-nav a {
+        padding: 0.5rem 0.7rem;
+        font-size: 0.85rem;
+    }
+
+    .card {
+        flex: 1 1 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .contact-card {
+        padding: 1.25rem;
+    }
+
+    .contact-heading {
+        align-items: flex-start;
+        gap: 0.75rem;
+    }
+
+    .contact-icon {
+        flex-basis: 45px;
+        width: 45px;
+        height: 45px;
+        font-size: 1.5rem;
+    }
+
+    .contact-heading h3 {
+        font-size: 1.1rem;
+    }
+
+    .contact-submit {
+        width: 100%;
+    }
+}
+
+/* ==========================================================================
+   16. REDUCED MOTION ACCESSIBILITY
+   ========================================================================== */
+
 @media (prefers-reduced-motion: reduce) {
     .card,
-    .nav-links a {
+    .site-nav a,
+    .contact-form input,
+    .contact-form textarea,
+    .contact-submit {
         transition: none;
     }
 
-    .card:hover {
+    .card:hover,
+    .contact-submit:hover {
         transform: none;
     }
 }

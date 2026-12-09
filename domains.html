@@ -1,166 +1,424 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <!--
-        CCCS 101: Introduction to Computing
-        Lesson      : Web E-Portfolio Development, Quality Assurance, and Project Defense
-        Section     : 2. Information Architecture: Planning the Six-Page Site
-                      3. Curating Artifacts: Selection, Preparation, and the Artifact Card
-                      4. Writing Reflective Narratives
-                      5. Domain Exploration Pages: Applied Fields, Emerging Technology, and Local Needs
-                      7. Accessibility Audit: Testing Against WCAG 2.2
-        File        : components_demo.html
-        Description : One page that combines every HTML example from the e-portfolio
-                      lesson: skip link, six-link navigation, artifact cards with a
-                      figure and pseudocode, a reflection, a domain card, an
-                      accessible table, and a sources list.
-        Note        : Press Tab once after the page loads to see the skip link. The
-                      six navigation links point to the pages of your own
-                      e-portfolio, so they show Not Found here.
-        How to open : double-click the file, or right-click it in VS Code and
-                      choose Open with Live Server.
-    -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>E-Portfolio Components | CCCS 101 Example</title>
-    <link rel="stylesheet" href="css/lab4-base.css">
-    <link rel="stylesheet" href="css/eportfolio-additions.css">
+
+    <meta name="description" content="Explore computing domains, their applications, and their importance in society through the CCCS 101 portfolio of Kristine Mae S. Cuadro.">
+
+    <title>Computing Domains | CCCS 101 Student Portfolio</title>
+
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<!-- ===== Lesson code starts here ===== -->
+
 <a class="skip-link" href="#main-content">Skip to main content</a>
-<!-- ===== Lesson code ends here ===== -->
 
 <header class="site-header">
-    <div class="logo">
-        <a href="components_demo.html">CCCS 101 Portfolio</a>
+    <div class="container header-content">
+        <a class="logo" href="index.html">
+            CCCS 101 Portfolio
+        </a>
+
+        <nav class="site-nav" aria-label="Main navigation">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="domains.html" aria-current="page">Domains</a></li>
+                <li><a href="reflections.html">Reflections</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
     </div>
-<!-- ===== Lesson code starts here ===== -->
-<nav class="main-nav" aria-label="Main Navigation">
-    <ul class="nav-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="projects.html">Projects</a></li>
-        <li><a href="domains.html" class="active" aria-current="page">Domains</a></li>
-        <li><a href="reflections.html">Reflections</a></li>
-        <li><a href="contact.html">Contact</a></li>
-    </ul>
-</nav>
-<!-- ===== Lesson code ends here ===== -->
 </header>
 
-<!-- ===== Lesson code starts here ===== -->
 <main id="main-content" class="container">
-<!-- ===== Lesson code ends here ===== -->
+
     <section class="hero-section">
-        <h1>E-Portfolio Components</h1>
-        <p class="subtitle">Every HTML and CSS example from the e-portfolio lesson on one page</p>
+        <h1>Computing Domains</h1>
+        <p class="subtitle">
+            Exploring the different fields of computing, their real-world
+            applications, and how technology can help address community needs.
+        </p>
     </section>
 
     <section class="project-group">
-        <h2>Artifact Cards</h2>
-        <div class="cards-grid">
-<!-- ===== Lesson code starts here ===== -->
-<article class="card">
-    <h3>Payroll Computation Flowchart</h3>
-    <p class="artifact-meta">Laboratory Exercise 1 | Flowchart | Skills: sequence, input and output</p>
-    <figure>
-        <img src="assets/images/payroll-flowchart.webp" alt="Flowchart that starts, inputs hours and rate, computes gross pay as hours times rate, subtracts deductions to get net pay, displays net pay, and ends" width="800" height="450">
-        <figcaption>Payroll flowchart drawn with ISO symbols.</figcaption>
-    </figure>
-    <p><strong>What I did:</strong> I turned a part-time worker's payslip into a flowchart, using parallelograms for input and output and rectangles for the gross and net pay computations.</p>
-    <p><strong>What I learned:</strong> Computing net pay before gross pay gives a wrong answer, so the order of steps is part of the logic.</p>
-</article>
+        <h2>Applied Fields of Computing</h2>
+        <p>
+            Computing is used in many areas of everyday life. It helps people
+            communicate, manage information, solve problems, and develop
+            solutions to different challenges. The following domains show
+            how computer science can be applied in different industries
+            and communities.
+        </p>
 
-<article class="card">
-    <h3>Morning Commute Algorithm</h3>
-    <p class="artifact-meta">Laboratory Exercise 1 | Pseudocode | Skills: selection, decomposition</p>
-    <pre><code>START
-INPUT minutesLeft, cash
-IF minutesLeft &lt; 15 AND cash &gt;= 40 THEN
-    DISPLAY "Ride a tricycle"
-ELSE IF cash &gt;= 15 THEN
-    DISPLAY "Ride a jeepney"
-ELSE
-    DISPLAY "Walk and leave earlier tomorrow"
-END IF
-END</code></pre>
-    <p><strong>What I did:</strong> I wrote pseudocode that chooses how I get to campus, based on the minutes left before class and the cash in my wallet.</p>
-    <p><strong>What I learned:</strong> The order of the conditions matters. If the jeepney check came first, the tricycle branch would never run.</p>
-</article>
-<!-- ===== Lesson code ends here ===== -->
+        <div class="cards-grid">
+
+            <article class="card">
+                <h3>1. Software and Web Development</h3>
+
+                <p class="artifact-meta">
+                    Domain: Software Engineering and Web Technologies
+                </p>
+
+                <p>
+                    Software and web development involve designing,
+                    building, testing, and maintaining applications and
+                    websites. Developers use programming languages and
+                    development tools to create solutions for users.
+                </p>
+
+                <p>
+                    <strong>Real-world application:</strong>
+                    Schools can use websites and information systems
+                    for announcements, student records, enrollment,
+                    and other academic services.
+                </p>
+
+                <p>
+                    <strong>Importance to the community:</strong>
+                    Accessible web-based services can make information
+                    easier to find and reduce the need for people to
+                    complete some tasks in person.
+                </p>
+
+                <p>
+                    <strong>My learning connection:</strong>
+                    Creating my CCCS 101 student portfolio allows me
+                    to apply HTML and CSS while learning how websites
+                    are organized and developed.
+                </p>
+            </article>
+
+            <article class="card">
+                <h3>2. Artificial Intelligence and Data Science</h3>
+
+                <p class="artifact-meta">
+                    Domain: Intelligent Systems and Data Analytics
+                </p>
+
+                <p>
+                    Artificial Intelligence (AI) focuses on developing
+                    computer systems that can perform tasks such as
+                    recognizing patterns, processing language, and
+                    assisting with decision-making. Data science
+                    involves collecting, organizing, and analyzing
+                    information to discover useful patterns.
+                </p>
+
+                <p>
+                    <strong>Real-world application:</strong>
+                    AI and data analysis can help researchers study
+                    weather patterns, agricultural conditions,
+                    transportation, and public service needs.
+                </p>
+
+                <p>
+                    <strong>Importance to the community:</strong>
+                    Analyzing reliable information can help communities
+                    and organizations make more informed decisions.
+                </p>
+
+                <p>
+                    <strong>Responsible use:</strong>
+                    AI-generated information should be checked for
+                    accuracy, fairness, and reliability before it
+                    is used.
+                </p>
+            </article>
+
+            <article class="card">
+                <h3>3. Cybersecurity and Data Privacy</h3>
+
+                <p class="artifact-meta">
+                    Domain: Information Security
+                </p>
+
+                <p>
+                    Cybersecurity focuses on protecting computers,
+                    networks, applications, and information from
+                    unauthorized access and digital threats.
+                    Data privacy focuses on the proper collection,
+                    use, storage, and sharing of personal information.
+                </p>
+
+                <p>
+                    <strong>Real-world application:</strong>
+                    Schools, businesses, and government offices
+                    use security measures to protect digital
+                    records and personal information.
+                </p>
+
+                <p>
+                    <strong>Importance to the community:</strong>
+                    Protecting information helps maintain trust
+                    and reduces the risk of personal data being
+                    misused or exposed.
+                </p>
+
+                <p>
+                    <strong>My learning connection:</strong>
+                    Activities involving digital footprints and
+                    privacy remind me to be responsible when
+                    sharing information online.
+                </p>
+            </article>
+
+            <article class="card">
+                <h3>4. Internet of Things and Smart Agriculture</h3>
+
+                <p class="artifact-meta">
+                    Domain: Embedded Systems and Connected Devices
+                </p>
+
+                <p>
+                    The Internet of Things (IoT) connects physical
+                    devices to networks so they can collect,
+                    exchange, and process information. Sensors
+                    and controllers allow devices to monitor
+                    conditions and perform automated tasks.
+                </p>
+
+                <p>
+                    <strong>Real-world application:</strong>
+                    Smart agriculture systems can use soil moisture
+                    sensors and automated watering devices to help
+                    monitor plants and manage water use.
+                </p>
+
+                <p>
+                    <strong>Importance to the community:</strong>
+                    These technologies may support more efficient
+                    gardening and agricultural practices, especially
+                    when resources such as water need to be managed
+                    carefully.
+                </p>
+
+                <p>
+                    <strong>My learning connection:</strong>
+                    My interest in an automated watering system
+                    for vertical gardening helped me understand
+                    how computing can be connected to practical
+                    agricultural needs.
+                </p>
+            </article>
+
+            <article class="card">
+                <h3>5. Networking and Communication Technology</h3>
+
+                <p class="artifact-meta">
+                    Domain: Computer Networks and Telecommunications
+                </p>
+
+                <p>
+                    Computer networking connects devices so they
+                    can communicate and share resources. It includes
+                    technologies such as local area networks,
+                    wireless networks, and the internet.
+                </p>
+
+                <p>
+                    <strong>Real-world application:</strong>
+                    Schools use computer networks to provide
+                    internet access, support online learning,
+                    and connect computers and other devices.
+                </p>
+
+                <p>
+                    <strong>Importance to the community:</strong>
+                    Reliable network connections help people
+                    communicate, access educational resources,
+                    and receive important information.
+                </p>
+
+                <p>
+                    <strong>Local relevance:</strong>
+                    Access to dependable internet connectivity
+                    can support students and communities in
+                    different parts of the Bicol Region.
+                </p>
+            </article>
+
+            <article class="card">
+                <h3>6. Computing for Disaster Risk Reduction</h3>
+
+                <p class="artifact-meta">
+                    Domain: Environmental and Disaster Information Systems
+                </p>
+
+                <p>
+                    Computing supports disaster preparedness through
+                    information systems, weather monitoring,
+                    geographic information systems, and communication
+                    technologies.
+                </p>
+
+                <p>
+                    <strong>Real-world application:</strong>
+                    Weather information and monitoring systems
+                    can help authorities communicate warnings
+                    and provide updates about possible hazards.
+                </p>
+
+                <p>
+                    <strong>Importance to the community:</strong>
+                    Reliable and timely information can help
+                    residents prepare for severe weather,
+                    flooding, and other emergencies.
+                </p>
+
+                <p>
+                    <strong>Local relevance:</strong>
+                    Since the Bicol Region experiences tropical
+                    cyclones and flooding, accessible weather
+                    information and disaster communication
+                    are important to local communities.
+                </p>
+            </article>
+
         </div>
     </section>
 
     <section class="project-group">
-        <h2>Reflection Block</h2>
-<!-- ===== Lesson code starts here ===== -->
-<article class="reflection">
-    <h3>The Farm Drone Case Study</h3>
-    <p class="artifact-meta">Laboratory Exercise 5 | Ethics case study</p>
-    <p><strong>What happened:</strong> My group analyzed a company whose crop-monitoring drones also filmed backyards and trained face recognition without consent. I mapped the stakeholders and matched each problem to the ACM Code of Ethics.</p>
-    <p><strong>So what:</strong> I first thought the drones were fine because they saved farmers money. The case showed me that a useful system can still cause harm when the people it records are never asked.</p>
-    <p><strong>Now what:</strong> Before I build any app that collects data, I will write down what data it needs, and leave out the rest.</p>
-</article>
-<!-- ===== Lesson code ends here ===== -->
+        <h2>Emerging Technologies</h2>
+
+        <p>
+            Technology continues to develop, introducing new tools
+            and opportunities that may change how people study,
+            work, communicate, and solve problems.
+        </p>
+
+        <div class="cards-grid">
+
+            <article class="card">
+                <h3>Generative Artificial Intelligence</h3>
+
+                <p>
+                    Generative AI can produce text, images, and
+                    other forms of content based on user prompts.
+                    It can assist with learning and brainstorming,
+                    but its output still requires human review.
+                </p>
+            </article>
+
+            <article class="card">
+                <h3>Cloud Computing</h3>
+
+                <p>
+                    Cloud computing provides access to computing
+                    resources and services through the internet.
+                    It allows users to store files, run applications,
+                    and collaborate without relying entirely on
+                    their own devices.
+                </p>
+            </article>
+
+            <article class="card">
+                <h3>Smart and Connected Devices</h3>
+
+                <p>
+                    Smart devices combine sensors, software,
+                    and network connections to monitor conditions
+                    and perform tasks. They can be applied in
+                    homes, schools, agriculture, and industries.
+                </p>
+            </article>
+
+        </div>
     </section>
 
     <section class="project-group">
-        <h2>Domain Card and Accessible Table</h2>
-        <div class="cards-grid">
-<!-- ===== Lesson code starts here ===== -->
-<article class="card">
-    <h3>Disaster Risk Reduction: Flood Warnings</h3>
-    <p class="artifact-meta">Field 2 | Environmental computing</p>
-    <p><strong>What computing does:</strong> River level sensors and rain gauges send readings to a server, which compares them with alert thresholds and sends SMS warnings.</p>
-    <p><strong>Why it matters here:</strong> Towns in the Bicol River basin get earlier warnings, so families in low-lying areas can evacuate before the water rises.</p>
-</article>
-<!-- ===== Lesson code ends here ===== -->
-        </div>
-<!-- ===== Lesson code starts here ===== -->
-<div class="table-wrap" tabindex="0" role="region" aria-labelledby="llm-table-caption">
-<table>
-    <caption id="llm-table-caption">One benefit and one risk of Large Language Models</caption>
-    <thead>
-        <tr>
-            <th scope="col">Aspect</th>
-            <th scope="col">Example</th>
-            <th scope="col">What a responsible user does</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <th scope="row">Benefit</th>
-            <td>Explains a hard idea, such as Flexbox axes, in simpler words and with new examples until it makes sense.</td>
-            <td>Uses it as a tutor, then writes the code alone.</td>
-        </tr>
-        <tr>
-            <th scope="row">Risk</th>
-            <td>Hallucination: it can invent facts, sources, or code functions that do not exist.</td>
-            <td>Checks every claim against a trusted source before using it.</td>
-        </tr>
-    </tbody>
-</table>
-</div>
-<!-- ===== Lesson code ends here ===== -->
+        <h2>Responsible and Ethical Computing</h2>
+
+        <article class="card">
+            <p>
+                As computing becomes part of everyday life,
+                technology users and developers must consider
+                their responsibilities. They should respect
+                privacy, protect information, verify digital
+                content, avoid harmful online behavior, and
+                consider how technology affects other people.
+            </p>
+
+            <p>
+                Learning about these responsibilities reminds
+                me that developing useful technology is not
+                only about making a system work. It is also
+                about making sure that it is safe, fair,
+                accessible, and beneficial to its users.
+            </p>
+        </article>
     </section>
 
-<!-- ===== Lesson code starts here ===== -->
-<aside class="quick-facts">
-    <h2>Sources</h2>
-    <ul class="source-list">
-        <li><a href="https://www.pagasa.dost.gov.ph/" target="_blank" rel="noopener noreferrer">PAGASA: weather and flood information</a></li>
-        <li><a href="https://doh.gov.ph/" target="_blank" rel="noopener noreferrer">Department of Health</a></li>
-        <li><a href="https://privacy.gov.ph/" target="_blank" rel="noopener noreferrer">National Privacy Commission</a></li>
-        <li><cite>Applied Computing Domains, Emerging Technologies, and Professional Ethics</cite>, CCCS 101 lesson</li>
-    </ul>
-</aside>
-<!-- ===== Lesson code ends here ===== -->
+    <aside class="quick-facts">
+        <h2>Learning Takeaway</h2>
+
+        <p>
+            Exploring these computing domains helped me understand
+            that Computer Science has applications beyond writing
+            code. It can contribute to education, agriculture,
+            communication, information security, and community
+            development. As a Computer Science student, I want
+            to continue learning how to use technology to create
+            practical and responsible solutions.
+        </p>
+    </aside>
+
+    <aside class="quick-facts">
+        <h2>References and Learning Resources</h2>
+
+        <ul class="source-list">
+            <li>
+                <a href="https://www.pagasa.dost.gov.ph/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Philippine Atmospheric, Geophysical and
+                    Astronomical Services Administration (PAGASA)
+                </a>
+            </li>
+
+            <li>
+                <a href="https://privacy.gov.ph/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    National Privacy Commission
+                </a>
+            </li>
+
+            <li>
+                <a href="https://www.cisa.gov/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Cybersecurity and Infrastructure Security Agency
+                </a>
+            </li>
+
+            <li>
+                <a href="https://www.ibm.com/topics/internet-of-things"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    IBM: Internet of Things (IoT)
+                </a>
+            </li>
+        </ul>
+    </aside>
+
 </main>
 
 <footer class="site-footer">
-    <p>&copy; 2026 Kristine Mae S. Cuadro| Camarines Sur Polytechnic Colleges, Nabua, Camarines Sur.</p>
-    <p>Built with Semantic HTML5 and Vanilla CSS. Validated via W3C Standards.</p>
+    <p>
+        &copy; 2026 Kristine Mae S. Cuadro |
+        Camarines Sur Polytechnic Colleges,
+        Nabua, Camarines Sur.
+    </p>
+
+    <p>
+        Built with Semantic HTML5 and Vanilla CSS.
+        Validated via W3C Standards.
+    </p>
 </footer>
+
 </body>
 </html>
