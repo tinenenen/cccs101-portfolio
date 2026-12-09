@@ -112,42 +112,37 @@ END</code></pre>
         </div>
     </section>
 
-    <section id="systems-cli" class="project-group">
-        <h2>Computer Systems and Foundations</h2>
+        <section id="networking-security" class="project-group">
+        <h2>Networking and Security</h2>
         <div class="cards-grid">
 
             <article class="card">
-                <h3>Generations of Computer Hardware</h3>
-                <p class="artifact-meta">Learning Task 1, Part 1 | Matrix and short answer | Skills: computing history, hardware fundamentals</p>
-                <figure>
-                    <ul>
-                        <li>1st generation: vacuum tubes</li>
-                        <li>2nd generation: transistors</li>
-                        <li>3rd generation: integrated circuits</li>
-                        <li>4th generation: microprocessors</li>
-                        <li>Present: AI and machine learning</li>
-                    </ul>
-                    <figcaption>The core technology that defines each generation of computers.</figcaption>
-                </figure>
-                <p><strong>What I did:</strong> I filled in a matrix of the main technology for each generation of computers and wrote a short answer on how VLSI and Moore's Law reshaped software and personal computing.</p>
-                <p><strong>What I learned:</strong> Each generation changed the core switching technology, and shrinking that switch is what made computers smaller, faster, and eventually personal.</p>
+                <h3>DNS Lookups from the Command Line</h3>
+                <p class="artifact-meta">CCCS 101 networking lesson (DNS resolution) | Command-line experiment | Skills: DNS, IP addressing, terminal</p>
+                <pre><code>$ nslookup cspc.edu.ph
+Non-authoritative answer:
+Name:    cspc.edu.ph
+Address:  103.19.16.162
+
+$ nslookup facebook.com
+Non-authoritative answer:
+Name:    facebook.com
+Addresses:  2a03:2880:f372:1:face:b00c:0:25de
+          57.144.182.1</code></pre>
+                <p><strong>What I did:</strong> Following the lesson's DNS exercise, I used nslookup to ask DNS for the IP addresses of my school's website and Facebook. This is the same first step a browser takes before it loads a page. I left out the lines showing my own network's resolver.</p>
+                <p><strong>What I learned:</strong> A website name can map to more than one kind of address. cspc.edu.ph returned a single IPv4 address, while facebook.com returned both an IPv6 and an IPv4 address.</p>
             </article>
 
             <article class="card">
-                <h3>Computing Discipline Matching</h3>
-                <p class="artifact-meta">Learning Task 1, Part 2 | Scenario matching | Skills: discipline mapping, analysis</p>
-                <figure>
-                    <ul>
-                        <li>Custom chips and firmware: Computer Engineering</li>
-                        <li>Business and supply chain alignment: Information Systems</li>
-                        <li>Mathematical proofs for algorithms: Computer Science</li>
-                        <li>VLANs, servers, and backups: Information Technology</li>
-                        <li>CI/CD and software lifecycle: Software Engineering</li>
-                    </ul>
-                    <figcaption>Five workplace scenarios matched to their best-fit discipline.</figcaption>
-                </figure>
-                <p><strong>What I did:</strong> I mapped the five ACM/IEEE computing disciplines and matched five workplace scenarios to the discipline that fits each best.</p>
-                <p><strong>What I learned:</strong> A scenario points to a discipline through its main demand. Firmware means engineering, proofs and algorithms mean computer science, and pipelines mean software engineering. That also showed me why I chose BSCS.</p>
+                <h3>SHA-256 and the Avalanche Effect</h3>
+                <p class="artifact-meta">CCCS 101 cryptography lesson (hashing) | Command-line experiment | Skills: hashing, data integrity, terminal</p>
+                <pre><code>$ echo -n "Kristine" | sha256sum
+28ceec15ce859adf7020ce3ac8436ae94645243ebf13eb89fca31b99344df2d3
+
+$ echo -n "Kristine1" | sha256sum
+7e7aff8c9f79eae1e6912dc65c2e68b2450798cfc574f108469f7777c587772a</code></pre>
+                <p><strong>What I did:</strong> I ran my own version of the lesson's avalanche experiment. I hashed my name with SHA-256, then hashed it again with one character added, and compared the two results.</p>
+                <p><strong>What I learned:</strong> Adding a single character changed 61 of the 64 hexadecimal digits, about 95%. That shows why a hash can reveal even a tiny change to a file or a password.</p>
             </article>
 
         </div>
